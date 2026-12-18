@@ -1,7 +1,7 @@
 # Luna Browser
 
 > **Android has no shortage of web browsers — yet almost all of them feel cluttered, bloated, or visually stuck in the past.**
-> **Luna** was built to fix that: a calm, distraction-free, **matte smoked frosted-glass** browser powered by **Mozilla GeckoView**, engineered for **120Hz** fluidity, deep customization, and uncompromising privacy.
+> **Luna** was built to fix that: a calm, distraction-free, **matte smoked frosted-glass** browser powered by **Firefox's Gecko engine (`GeckoView`)**, engineered for **120Hz** fluidity, deep customization, and uncompromising privacy.
 
 ---
 

@@ -80,6 +80,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.Tab
 import androidx.compose.material.icons.filled.Unarchive
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -89,6 +90,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -120,6 +122,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -136,10 +139,13 @@ import coil.compose.AsyncImage
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
+import io.zam.luna.BuildConfig
 import io.zam.luna.browser.IndexedTab
 import io.zam.luna.browser.LunaDownloadManager
 import io.zam.luna.browser.Tab
 import io.zam.luna.browser.TabManager
+import io.zam.luna.data.AppReleaseInfo
+import io.zam.luna.data.AppUpdater
 import io.zam.luna.data.db.Bookmark
 import io.zam.luna.data.db.DownloadStatus
 import io.zam.luna.data.db.FavoriteSiteEntity
@@ -224,7 +230,21 @@ fun BrowserScreen(
     var showTabs by remember { mutableStateOf(false) }
     var showMore by remember { mutableStateOf(false) }
     var showTelemetry by remember { mutableStateOf(false) }
+    var pendingUpdate by remember { mutableStateOf<AppReleaseInfo?>(null) }
+    var showUpdateDialog by remember { mutableStateOf(false) }
+    var updateProgress by remember { mutableStateOf<Float?>(null) }
+    var updateSpeed by remember { mutableStateOf("") }
+    var preparedUpdateApk by remember { mutableStateOf<java.io.File?>(null) }
     var showBackHistory by remember { mutableStateOf(false) }
+    val appContext = LocalContext.current
+
+    LaunchedEffect(Unit) {
+        AppUpdater.checkLatestRelease().onSuccess { rel ->
+            if (rel.isNewerThanCurrent) {
+                pendingUpdate = rel
+            }
+        }
+    }
     var showForwardHistory by remember { mutableStateOf(false) }
     var toastMessage by remember { mutableStateOf<String?>(null) }
     var geckoViewRef by remember { mutableStateOf<GeckoView?>(null) }
@@ -921,30 +941,145 @@ fun BrowserScreen(
             )
         }
 
-        // Compact Telemetry HUD toggle button (top-end)
-        Box(
+        // Top-right Update Pending pill (if newer release exists) + Telemetry HUD toggle button
+        Row(
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .statusBarsPadding()
-                .padding(top = if (barIsTop) topBarInset + 6.dp else 8.dp, end = 12.dp)
-                .clip(RoundedCornerShape(999.dp))
-                .background(lunaSurfaceContainerColor(settings.amoledMode, settings.themeMode).copy(alpha = 0.86f))
-                .border(
-                    BorderStroke(1.dp, if (showTelemetry) accent.primary else Color.White.copy(alpha = 0.14f)),
-                    RoundedCornerShape(999.dp)
-                )
-                .clickable {
-                    LunaSoundManager.playToggle()
-                    showTelemetry = !showTelemetry
-                }
-                .padding(horizontal = 10.dp, vertical = 5.dp)
+                .padding(top = if (barIsTop) topBarInset + 6.dp else 8.dp, end = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                Icons.Default.Speed,
-                contentDescription = "Telemetry",
-                tint = if (showTelemetry) accent.primary else Color.White.copy(alpha = 0.82f),
-                modifier = Modifier.size(16.dp)
-            )
+            pendingUpdate?.let { rel ->
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(accent.primary.copy(alpha = 0.22f))
+                        .border(BorderStroke(1.dp, accent.primary.copy(alpha = 0.65f)), RoundedCornerShape(999.dp))
+                        .clickable {
+                            LunaSoundManager.playTap()
+                            showUpdateDialog = true
+                        }
+                        .padding(horizontal = 10.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    Icon(
+                        Icons.Default.SystemUpdate,
+                        contentDescription = "Update available",
+                        tint = accent.primary,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Text(
+                        "v${rel.version}",
+                        color = Color.White,
+                        style = MaterialTheme.typography.labelSmall
+                    )
+                }
+            }
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(lunaSurfaceContainerColor(settings.amoledMode, settings.themeMode).copy(alpha = 0.86f))
+                    .border(
+                        BorderStroke(1.dp, if (showTelemetry) accent.primary else Color.White.copy(alpha = 0.14f)),
+                        RoundedCornerShape(999.dp)
+                    )
+                    .clickable {
+                        LunaSoundManager.playToggle()
+                        showTelemetry = !showTelemetry
+                    }
+                    .padding(horizontal = 10.dp, vertical = 5.dp)
+            ) {
+                Icon(
+                    Icons.Default.Speed,
+                    contentDescription = "Telemetry",
+                    tint = if (showTelemetry) accent.primary else Color.White.copy(alpha = 0.82f),
+                    modifier = Modifier.size(16.dp)
+                )
+            }
+        }
+
+        if (showUpdateDialog) {
+            pendingUpdate?.let { rel ->
+                AlertDialog(
+                    onDismissRequest = { if (updateProgress == null) showUpdateDialog = false },
+                    containerColor = lunaSurfaceContainerColor(settings.amoledMode, settings.themeMode),
+                    title = { Text("Update Available", color = Color.White) },
+                    text = {
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(
+                                "v${BuildConfig.VERSION_NAME} → v${rel.version}",
+                                color = accent.primary,
+                                style = MaterialTheme.typography.titleSmall
+                            )
+                            Text(
+                                "Released: ${rel.publishedDate}",
+                                color = Color.White.copy(alpha = 0.58f),
+                                style = MaterialTheme.typography.labelSmall
+                            )
+                            Text(
+                                rel.changelog,
+                                color = Color.White.copy(alpha = 0.84f),
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                            updateProgress?.let { prog ->
+                                Spacer(Modifier.height(4.dp))
+                                LinearProgressIndicator(
+                                    progress = { prog },
+                                    color = accent.primary,
+                                    trackColor = Color.White.copy(alpha = 0.10f),
+                                    modifier = Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(999.dp))
+                                )
+                                Text(
+                                    "${(prog * 100).toInt()}%${if (updateSpeed.isNotBlank()) " • $updateSpeed" else ""}",
+                                    color = Color.White.copy(alpha = 0.65f),
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                            }
+                        }
+                    },
+                    confirmButton = {
+                        val readyApk = preparedUpdateApk
+                        if (readyApk != null && readyApk.exists()) {
+                            TextButton(onClick = {
+                                if (!AppUpdater.installApk(appContext, readyApk)) {
+                                    toastMessage = "Allow app installs in Android settings"
+                                }
+                            }) {
+                                Text("Install", color = accent.primary)
+                            }
+                        } else if (updateProgress == null) {
+                            TextButton(onClick = {
+                                LunaSoundManager.playTap()
+                                updateProgress = 0f
+                                scope.launch {
+                                    AppUpdater.downloadAndPrepareApk(appContext, rel) { dl, total, kbps ->
+                                        updateProgress = if (total > 0L) (dl.toFloat() / total.toFloat()).coerceIn(0f, 1f) else 0f
+                                        updateSpeed = if (kbps >= 1024f) String.format("%.1f MB/s", kbps / 1024f) else String.format("%.0f KB/s", kbps)
+                                    }.onSuccess { file ->
+                                        preparedUpdateApk = file
+                                        updateProgress = null
+                                        AppUpdater.installApk(appContext, file)
+                                    }.onFailure { err ->
+                                        updateProgress = null
+                                        toastMessage = err.message ?: "Update download failed"
+                                    }
+                                }
+                            }) {
+                                Text("Download & Update", color = accent.primary)
+                            }
+                        }
+                    },
+                    dismissButton = {
+                        if (updateProgress == null) {
+                            TextButton(onClick = { showUpdateDialog = false }) {
+                                Text("Later", color = Color.White.copy(alpha = 0.72f))
+                            }
+                        }
+                    }
+                )
+            }
         }
 
         TelemetryHudOverlay(
