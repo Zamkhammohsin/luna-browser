@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="doc_viewer_cache" path="doc_viewer/" />
+    <cache-path name="updates_cache" path="updates/" />
+    <files-path name="internal_files" path="." />
+    <external-path name="external_files" path="." />
+    <external-files-path name="external_app_files" path="." />
+</paths>

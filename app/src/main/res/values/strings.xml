@@ -1,0 +1,7 @@
+﻿<resources>
+    <string name="app_name">Luna</string>
+    <string name="shortcut_new_tab">New Tab</string>
+    <string name="shortcut_new_tab_long">Open a new tab</string>
+    <string name="shortcut_new_private_tab">New Incognito Tab</string>
+    <string name="shortcut_new_private_tab_long">Open a new private tab</string>
+</resources>
