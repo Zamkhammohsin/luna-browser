@@ -13,66 +13,66 @@ Most Android browsers force you to choose between:
 
 **Luna** takes a different approach:
 - **Zen-inspired matte obsidian UI** (`#0E0E12` & `#000000` true AMOLED) with smoked translucent cards, crisp `1dp` hairline borders, and zero visual noise.
-- **Full GeckoView engine** with real Firefox `.xpi` WebExtensions, Enhanced Tracking Protection, DNS-over-HTTPS, and clean OAuth/Google Sign-In popup handling.
-- **Built for daily drivers & power users** — from customizable Anurati start-page widgets and Chrome-style tab previews to an encrypted password vault, offline Office/PDF viewer, live system telemetry HUD, and in-app remote updates.
+- **Full Firefox Gecko engine (`GeckoView`)** with real Firefox `.xpi` WebExtensions, Enhanced Tracking Protection, DNS-over-HTTPS, and clean OAuth/Google Sign-In popup handling.
+- **Broad Android Compatibility**: Supports **Android 8.0 (Oreo) through Android 17** (`minSdk 26`, `arm64-v8a`).
 
 ---
 
 ## Live Screenshots (Pixel 8)
 
+### Frosted Glass + Custom Wallpaper
 <table>
   <tr>
-    <td align="center"><b>Start Page &amp; Anurati Widget</b></td>
-    <td align="center"><b>Live Telemetry HUD</b></td>
-    <td align="center"><b>Tab Switcher &amp; Groups</b></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/home.png" width="240" alt="Luna Start Page" /></td>
-    <td><img src="docs/screenshots/telemetry.png" width="240" alt="Luna Telemetry HUD" /></td>
-    <td><img src="docs/screenshots/tabs.png" width="240" alt="Luna Tab Switcher" /></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Frosted Menu</b></td>
+    <td align="center"><b>Start Page &amp; Compact Widget</b></td>
+    <td align="center"><b>Tab Switcher (Frosted)</b></td>
     <td align="center"><b>Appearance &amp; Live Preview</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/home.png" width="240" alt="Luna Frosted Start Page" /></td>
+    <td><img src="docs/screenshots/tabs.png" width="240" alt="Luna Frosted Tabs" /></td>
+    <td><img src="docs/screenshots/settings.png" width="240" alt="Luna Frosted Settings" /></td>
+  </tr>
+</table>
+
+### Default True AMOLED Black
+<table>
+  <tr>
+    <td align="center"><b>Start Page (AMOLED)</b></td>
+    <td align="center"><b>Live Telemetry HUD</b></td>
+    <td align="center"><b>Tab Switcher (AMOLED)</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/amoled_home.png" width="240" alt="Luna AMOLED Start Page" /></td>
+    <td><img src="docs/screenshots/amoled_telemetry.png" width="240" alt="Luna Telemetry HUD" /></td>
+    <td><img src="docs/screenshots/amoled_tabs.png" width="240" alt="Luna AMOLED Tabs" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Menu</b></td>
+    <td align="center"><b>Settings (AMOLED)</b></td>
     <td align="center"></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/menu.png" width="240" alt="Luna Menu" /></td>
-    <td><img src="docs/screenshots/settings.png" width="240" alt="Luna Settings" /></td>
+    <td><img src="docs/screenshots/amoled_menu.png" width="240" alt="Luna Menu" /></td>
+    <td><img src="docs/screenshots/amoled_settings.png" width="240" alt="Luna Settings" /></td>
     <td></td>
   </tr>
 </table>
 
 ---
 
-## Key Features
+## What Makes Luna Different
 
-### Design, Display & Sound
-- **120Hz High-Refresh-Rate Support**: Automatically locks onto the highest refresh rate supported by your display.
-- **Default & Frosted Glass Theme Modes** + **True AMOLED Black** across every screen, sheet, and dialog.
-- **Configurable Address Bar Position**: Place the floating navigation pill at the **Bottom** or **Top** with 1:1 interactive horizontal tab-swipe gestures.
-- **Landscape & Tablet Optimized**: Adaptive multi-column grids, constrained sheets, and compact toolbars for landscape phones and tablets.
-- **Custom Wallpapers & Slideshows**: Real-time blur & dim sliders, saved wallpaper carousel, dynamic ambient palettes, and hourly/daily/weekly rotation.
-- **Start Page Widgets & Favorites**: **Anurati**, **Zen**, **Layered**, **Classic**, **Stacked**, and **Compact** clock styles, custom `.ttf`/`.otf` font import (optionally app-wide), weather badge, and a customizable **Quick-Access Favorites** grid with Chrome-style inline URL prefill.
-- **Tactile UI Sound Effects**: Optional low-latency `SoundPool` click/tab/toggle audio with adjustable volume.
-
-### Tabs & Browsing
-- **Four Tab Switcher Layouts**: **Grid**, **Chrome** (tall preview cards with favicon header), **Icons**, and **List**.
-- **Drag-to-Reorder & Multi-Select**: Drag tabs to reorder, select multiple tabs to **Group**, **Pin**, or **Close**, or **Close All** at once (automatically opening a fresh tab).
-- **Tab Groups**: Color-coded collapsible groups with one-tap close + Undo.
-- **Extensions (Add-ons)**: Browse & install from Mozilla Add-ons (AMO) or sideload local `.xpi` files.
-
-### Privacy & Security
-- **Zero-Trace Privacy Mode**: Disable history logging, live search suggestions, and optionally wipe cookies & cache automatically on background/exit.
-- **Incognito Mode**: `FLAG_SECURE` screen-capture protection in Android Recents, minimalist lunar-eclipse backdrop, and optional biometric lock for Incognito or individual locked tabs.
-- **Encrypted Password Vault**: AES-256-GCM backed by Android Keystore with GeckoView autofill & save prompts, plus CSV/JSON/HTML import from other browsers.
-- **Network Privacy**: Strict Tracking Protection, HTTPS-Only mode, Global Privacy Control (GPC), and DNS-over-HTTPS (Cloudflare, NextDNS, AdGuard, or Custom).
-
-### Built-In Utilities
-- **Downloads Manager**: Zen-style download starting/completion pill animations, live progress, Open, Share, Copy URL, Retry, and Delete.
-- **Offline Document Viewer**: Open `.pdf` (PDF.js), `.docx` (`mammoth.js`), `.xlsx` (`SheetJS`), and `.pptx` (`JSZip`) offline, or hand off via Android's **Open With** / **Share**.
-- **Live Telemetry HUD**: One-tap overlay showing RAM, CPU/GPU, live network up/down speeds & usage, battery stats, and total time spent in Luna.
-- **In-App Updates**: Check for new releases, view version bumps & release notes, and download/install updates directly from Settings.
+- **Interactive 1:1 Tab Swipe**: Swipe left or right on the navigation pill to preview and glide directly into adjacent tabs with live captured previews.
+- **4 Tab Switcher Modes + Drag-to-Reorder**: Switch between **Grid**, **Chrome** (tall preview cards with favicon header), **Icons**, and **List**; drag tabs to reorder, multi-select to **Group / Pin / Close**, or **Close All** at once (auto-opens a fresh tab).
+- **Color-Coded Tab Groups**: Organize tabs into collapsible groups with 6 matte color tags and one-tap close + Undo.
+- **Live Wallpaper & Widget Studio**: Real-time blur & dim sliders, saved wallpaper carousel, hourly/daily/weekly slideshows, dynamic ambient palettes, 6 clock styles (**Anurati**, **Zen**, **Layered**, **Classic**, **Stacked**, **Compact**), custom `.ttf`/`.otf` fonts (with app-wide font toggle), and weather badge.
+- **Offline Document & Office Viewer**: Open `.pdf` (PDF.js), `.docx` (`mammoth.js`), `.xlsx` (`SheetJS`), and `.pptx` (`JSZip`) completely offline in dark obsidian mode — no cloud uploads required.
+- **Built-In Live Telemetry HUD**: One-tap top-right overlay showing RAM, CPU/GPU, real-time network up/down speeds & RX/TX usage, battery stats, and total time spent in Luna.
+- **Zero-Trace Privacy Mode**: Browse in normal tabs without saving history or search suggestions, plus optional automatic cookie/cache wipe when leaving the app.
+- **Encrypted Password Vault & Importer**: AES-256-GCM credential vault backed by Android Keystore with GeckoView autofill & save prompts, plus CSV/JSON/HTML import from other browsers.
+- **Zen-Style Downloads Manager**: Animated download-starting pulse indicator, live progress, Open, Share, Copy URL, Retry, and Delete.
+- **Tactile UI Sound Effects**: Optional low-latency `SoundPool` audio feedback with volume slider.
+- **In-App Remote Updater**: Automatically notifies you on the top-right when a new release is available, showing version bumps, release dates, changelogs, and fast in-app APK updates.
 
 ---
 
